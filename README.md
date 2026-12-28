@@ -1,6 +1,6 @@
-# DeadLoop
+![DeadLoop — a train circles the city on an elevated track](night-line.webp)
 
-**Find duplicate bug reports that send readers in circles.** Trace an issue, audit recent closures, or see what happens if you close one report in favor of another. Read-only. No dependencies, hosted service or AI account.
+**Where does a closed bug report send the next person?** DeadLoop follows GitHub duplicate links until it finds an answer, a dead end or a loop. You can preview a closure before you make it. DeadLoop never edits issues.
 
 [Open the source ZIP](https://github.com/aly1999-arch/DeadLoop/archive/refs/heads/main.zip) · [Real example](known-loop.json) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
@@ -50,6 +50,8 @@ The final command intentionally exits 1. To try your own proposal, scan both num
 | npm run build | Generate reports/DeadLoop.html, a single-file dashboard you can copy. |
 
 Exit 0 means the requested sample finished within the chosen gate. Exit 1 means a finding matched the gate. Exit 2 means incomplete coverage, invalid input or a request failure. Incomplete scans may still write useful partial reports.
+
+![A train crosses the valley at sunset](viaduct.webp)
 
 ## Evidence and limits
 
