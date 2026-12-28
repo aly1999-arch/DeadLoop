@@ -1,0 +1,12 @@
+{
+  "name": "deadloop-audit",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "engines": {"node": ">=22"},
+  "scripts": {
+    "test": "node --test tests.mjs",
+    "demo": "node cli.mjs --demo --out reports",
+    "build": "node build.mjs"
+  }
+}

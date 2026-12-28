@@ -1,0 +1,31 @@
+name: DeadLoop duplicate audit
+description: Review GitHub duplicate issue chains without modifying issues
+inputs:
+  repository:
+    description: Owner and repository
+    default: ${{ github.repository }}
+  token:
+    description: Read-only token
+    default: ${{ github.token }}
+  issues:
+    description: Comma-separated issue numbers or empty for recent closures
+    default: ''
+  budget:
+    description: Maximum API calls
+    default: '80'
+  fail-on:
+    description: none, cycle or review
+    default: none
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        TARGET: ${{ inputs.repository }}
+        SEEDS: ${{ inputs.issues }}
+        MAX_CALLS: ${{ inputs.budget }}
+        GATE: ${{ inputs.fail-on }}
+      run: |
+        [[ "$TARGET" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_-]*/[a-zA-Z0-9_.-]+$ ]] || exit 2
+        node "$GITHUB_ACTION_PATH/cli.mjs" "$TARGET" --issues "${SEEDS:- }" --budget "$MAX_CALLS" --fail-on "$GATE" --out "$RUNNER_TEMP/deadloop"

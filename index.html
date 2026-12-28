@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>DeadLoop · Duplicate issue audit</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap row"><strong><svg viewBox="0 0 42 30" aria-hidden="true"><path d="M22 5H13a10 10 0 0 0 0 20h3M20 25h9a10 10 0 0 0 0-20h-3M14 29 27 1" fill="none" stroke="currentColor" stroke-width="5"/></svg>DeadLoop</strong>
+<div class="row"><button id="sample">Example</button><button id="load">Open snapshot</button><input id="file" type="file" accept=".json" hidden><a href="README.md">Guide ↗</a></div></div></header>
+<main class="wrap">
+<div class="eyebrow">GitHub &nbsp;/&nbsp; Issue triage</div>
+<h1>Where do duplicates lead?</h1>
+<p>Trace closed reports to their destination. Review a proposed change before closing another issue.</p>
+<form id="scan" class="box">
+<div class="grid"><label>Public repository or issue URL<input id="repo" placeholder="owner/repository" required></label>
+<label>Issue numbers <small>optional</small><input id="seeds" placeholder="e.g. 4182, 5528"></label>
+<label>Request limit<input type="number" min="1" max="200" value="35" id="budget"></label>
+<button class="primary" id="go">Scan GitHub →</button><button type="button" id="cancel" hidden>Stop</button></div>
+<div class="row small"><span>Blank numbers scan two recent pages. Public API only. For private scans use the CLI.</span><button id="real" type="button">Fill known example ↗</button></div>
+</form>
+<div id="notice" role="status"></div>
+<div id="summary"></div>
+<div id="workspace">
+<div class="box" id="queue">
+<div class="row"><h2>Findings</h2><span id="total"></span></div>
+<div class="row filters"><input id="search" aria-label="Search issue number or title" placeholder="Find # or title"><select id="filter" aria-label="Filter by outcome"><option value="">All outcomes</option></select></div>
+<div id="groups"></div></div>
+<div class="box detail"><div id="detail"></div></div>
+</div>
+<details class="box" id="simulate"><summary>Try a closure &nbsp; · &nbsp; read-only simulation</summary>
+<p>Replace the first issue’s destination with the second. Both numbers must be in this scan.</p>
+<form id="trial" class="row"><label>Close issue<input id="from" placeholder="#202" required></label><label>As duplicate of<input id="to" placeholder="#206" required></label><button class="primary">Preview impact</button></form><div id="result" role="status"></div></details>
+<footer class="row"><b>Save this scan</b><div class="row"><button id="json">JSON snapshot</button><button id="html">HTML report</button><button id="md">Markdown</button><button id="svg">SVG badge</button></div></footer>
+<p class="small">Review before sharing. Snapshots and HTML include issue titles. Inferred links may be wrong. No changes are sent to GitHub.</p>
+</main>
+<script src="engine.js"></script>
+<script src="github.js"></script>
+<script src="report.js"></script>
+<script src="demo.js"></script>
+<script src="ui.js"></script>
+</html>

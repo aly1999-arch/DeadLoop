@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "repo": "anthropics/claude-code",
+  "mode": "sample",
+  "at": "2026-12-27",
+  "coverage": {
+    "inspected": 2
+  },
+  "nodes": [
+    {
+      "id": 4182,
+      "state": "duplicate",
+      "source": "bot",
+      "to": 5528,
+      "comment": "3199920621",
+      "locked": true,
+      "plus": 8,
+      "title": "Sub-Agent Task Tool Not Exposed When Launching Nested Agents"
+    },
+    {
+      "id": 5528,
+      "state": "duplicate",
+      "source": "bot",
+      "to": 4182,
+      "comment": "3192319999",
+      "locked": true,
+      "plus": 0,
+      "title": "Sub-agent delegation pattern unusable for hierarchical task decomposition."
+    }
+  ]
+}
